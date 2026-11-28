@@ -1,6 +1,23 @@
 {
   "portfolioProjects": [
     {
+      "id": "3-bedroom",
+      "title": "3-BEDROOM",
+      "category": "Residential",
+      "location": "Narok",
+      "year": "2026",
+      "description": "3-Bedroom Master Ensuite with common WC and bath.",
+      "priceLabel": "",
+      "image": "admin/portfolio-library/cms-3-bedroom-4197bc92-4eea-4d43-93b8-7ba09bbe4647.webp",
+      "images": [
+        "admin/portfolio-library/cms-3-bedroom-4197bc92-4eea-4d43-93b8-7ba09bbe4647.webp",
+        "admin/portfolio-library/cms-3-bedroom-5482b2b2-50f5-4607-b58f-beefbe822a48.webp",
+        "admin/portfolio-library/cms-3-bedroom-48dc4415-9358-4659-852e-1fb9ec890ae7.webp",
+        "admin/portfolio-library/cms-3-bedroom-c2c7dde1-271b-4089-8457-613a9b6d8e6a.webp"
+      ],
+      "studioDraftId": "e6b9d88d-3bff-4545-8213-ea7d5f9d7841"
+    },
+    {
       "id": "teq-dwg0417-2024-04",
       "title": "5 Bedroomm Maisonette for Mr & Mrs Jeruto",
       "category": "Residential",
@@ -96,5 +113,5 @@
       "image": "admin/portfolio-library/IMG-20251031-WA0000.jpg"
     }
   ],
-  "updatedAt": "2026-11-25T15:31:53.843Z"
+  "updatedAt": "2026-11-28T19:31:00.778Z"
 }
