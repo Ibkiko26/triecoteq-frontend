@@ -1,6 +1,22 @@
 {
   "portfolioProjects": [
     {
+      "id": "teq-dwg0420-2025-08",
+      "title": "3-BEDDROOM BUNGALOW",
+      "category": "Residential",
+      "location": "Nakuru, Kenya",
+      "year": "2025",
+      "description": "This is an upcountry home, with a Master ensuite, and a lunken lounge. It also features a spacious lounge and a semi-open kitchen layout.",
+      "priceLabel": "",
+      "image": "admin/portfolio-library/cms-teq-dwg0420-2025-08-93de2133-6617-4dff-91a6-7e4bd6ba72c3.jpg",
+      "images": [
+        "admin/portfolio-library/cms-teq-dwg0420-2025-08-93de2133-6617-4dff-91a6-7e4bd6ba72c3.jpg",
+        "admin/portfolio-library/cms-teq-dwg0420-2025-08-fa8cc61c-6f30-4239-a8ed-9fb39accb998.jpg",
+        "admin/portfolio-library/cms-teq-dwg0420-2025-08-bd97c0e7-a011-441c-9127-66abd8934deb.jpg"
+      ],
+      "studioDraftId": "6fba84c6-0718-41a2-8798-6a9895f0f842"
+    },
+    {
       "id": "3-bedroom",
       "title": "3-BEDROOM",
       "category": "Residential",
@@ -113,5 +129,5 @@
       "image": "admin/portfolio-library/IMG-20251031-WA0000.jpg"
     }
   ],
-  "updatedAt": "2026-11-28T19:31:00.778Z"
+  "updatedAt": "2026-11-29T19:42:45.314Z"
 }
