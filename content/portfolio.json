@@ -2,11 +2,11 @@
   "portfolioProjects": [
     {
       "id": "teq-dwg0420-2025-08",
-      "title": "3-BEDDROOM BUNGALOW",
+      "title": "5-BEDDROOM BUNGALOW",
       "category": "Residential",
       "location": "Nakuru, Kenya",
       "year": "2025",
-      "description": "This is an upcountry home, with a Master ensuite, and a lunken lounge. It also features a spacious lounge and a semi-open kitchen layout.",
+      "description": "This is an upcountry home, with a Master ensuite, 2 other bedrooms ensuite, and a lunken lounge. It also features a spacious lounge and a semi-open kitchen layout.\nIt also features a spacious parking at the rear side of the home",
       "priceLabel": "",
       "image": "admin/portfolio-library/cms-teq-dwg0420-2025-08-93de2133-6617-4dff-91a6-7e4bd6ba72c3.jpg",
       "images": [
@@ -129,5 +129,5 @@
       "image": "admin/portfolio-library/IMG-20251031-WA0000.jpg"
     }
   ],
-  "updatedAt": "2026-11-29T19:42:45.314Z"
+  "updatedAt": "2026-11-29T19:46:08.550Z"
 }
