@@ -1268,6 +1268,50 @@ body[data-theme="dark"] .approach-band {
   min-height: 2.75rem;
 }
 
+.section-workflow {
+  background: var(--paper-light);
+}
+
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.workflow-stage {
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
+}
+
+.workflow-stage h3 {
+  margin: 0 0 0.65rem;
+  color: var(--green-deep);
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+}
+
+.workflow-stage p {
+  max-width: 28rem;
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+}
+
+.workflow-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workflow-tools li {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--paper-deep);
+  font-size: 0.9rem;
+}
+
 .portfolio-toolbar {
   display: flex;
   align-items: center;
@@ -2501,6 +2545,10 @@ body[data-theme="dark"] .approach-band {
   .service-link {
     grid-column: 2;
     grid-row: 1;
+  }
+
+  .workflow-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .portfolio-toolbar {

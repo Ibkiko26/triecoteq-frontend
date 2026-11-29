@@ -326,6 +326,46 @@ function servicesPage(): string {
           <div class="service-list">${serviceCards}</div>
         </div>
       </section>
+      <section class="section section-workflow" id="our-workflow" aria-labelledby="workflow-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="workflow-title">Our workflow</h2>
+            <p>The software we use to take a project from concept design to presentation and fabrication details.</p>
+          </div>
+          <div class="workflow-grid">
+            <div class="workflow-stage">
+              <h3>Architectural design</h3>
+              <p>Explore layouts and building forms, coordinate models and prepare construction drawings.</p>
+              <ul class="workflow-tools" role="list">
+                <li>Revit</li>
+                <li>AutoCAD</li>
+                <li>ArchiCAD</li>
+                <li>SketchUp</li>
+                <li>Grasshopper</li>
+              </ul>
+            </div>
+            <div class="workflow-stage">
+              <h3>3D modelling and rendering</h3>
+              <p>Refine 3D models, test materials and lighting, and create renders and walkthroughs.</p>
+              <ul class="workflow-tools" role="list">
+                <li>3ds Max</li>
+                <li>Artlantis</li>
+                <li>Twinmotion</li>
+                <li>Lumion</li>
+                <li>Unreal Engine</li>
+              </ul>
+            </div>
+            <div class="workflow-stage">
+              <h3>Cabinetry and joinery</h3>
+              <p>Detail custom cabinets and joinery, and prepare cutting lists and CNC toolpaths.</p>
+              <ul class="workflow-tools" role="list">
+                <li>PolyBoard</li>
+                <li>Autodesk ArtCAM</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="approach-band">
         <div class="container approach-grid">
           <p class="eyebrow">Working together</p>
