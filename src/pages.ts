@@ -7,10 +7,10 @@ import firstHeroImage from "../assets/hero/Mod1.webp?url";
 export type PageName = "home" | "about" | "services" | "portfolio" | "careers" | "contact" | "plans" | "checkout";
 
 const navigation: Array<{ label: string; href: string; page: PageName }> = [
-  { label: "About", href: "about.html", page: "about" },
-  { label: "Services", href: "services.html", page: "services" },
-  { label: "Portfolio", href: "portfolio.html", page: "portfolio" },
-  { label: "Ready-made plans", href: "buy-plan.html", page: "plans" }
+  { label: "About", href: "/about.json", page: "about" },
+  { label: "Services", href: "/services.json", page: "services" },
+  { label: "Portfolio", href: "/portfolio.json", page: "portfolio" },
+  { label: "Ready-made plans", href: "/buy-plan.json", page: "plans" }
 ];
 
 const wordmarkImage = "/assets/brand/wordmark.webp";
@@ -72,7 +72,7 @@ function header(page: PageName): string {
         </div>
       </div>
       <div class="container nav-shell">
-        <a class="wordmark" href="index.html" aria-label="Tri-EcoTeq Architects home"${page === "home" ? ' aria-current="page"' : ""}>
+        <a class="wordmark" href="/" aria-label="Tri-EcoTeq Architects home"${page === "home" ? ' aria-current="page"' : ""}>
           <img src="${wordmarkImage}" alt="" width="42" height="42" />
           <span>Tri-EcoTeq <small>Architects</small></span>
         </a>
@@ -81,11 +81,11 @@ function header(page: PageName): string {
         </button>
         <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
           ${links}
-          <a class="nav-cart" href="checkout.html"${page === "checkout" ? ' aria-current="page"' : ""}>
+          <a class="nav-cart" href="/checkout.json"${page === "checkout" ? ' aria-current="page"' : ""}>
             Basket <span class="cart-count" data-cart-count>0</span>
           </a>
           <button class="theme-button" type="button" data-theme-toggle aria-label="Use dark theme" title="Toggle color theme">${icon("moon")}</button>
-          <a class="button button-dark nav-cta" href="contact.html"${page === "contact" ? ' aria-current="page"' : ""}>Discuss your project ${icon("arrow")}</a>
+          <a class="button button-dark nav-cta" href="/contact.json"${page === "contact" ? ' aria-current="page"' : ""}>Discuss your project ${icon("arrow")}</a>
         </nav>
       </div>
     </header>`;
@@ -102,7 +102,7 @@ function footer(page: PageName): string {
     <footer class="site-footer">
       <div class="container footer-main">
         <div class="footer-intro">
-          <a class="wordmark wordmark-footer" href="index.html">
+          <a class="wordmark wordmark-footer" href="/">
             <img src="${wordmarkImage}" alt="" width="42" height="42" loading="lazy" decoding="async" />
             <span>Tri-EcoTeq <small>Architects</small></span>
           </a>
@@ -110,9 +110,9 @@ function footer(page: PageName): string {
         </div>
         <nav aria-label="Studio links">
           <p class="footer-label">The practice</p>
-          <a class="footer-link" href="about.html"${page === "about" ? ' aria-current="page"' : ""}>About the studio</a>
-          <a class="footer-link" href="careers.html"${page === "careers" ? ' aria-current="page"' : ""}>Careers</a>
-          <a class="footer-link" href="contact.html"${page === "contact" ? ' aria-current="page"' : ""}>Contact</a>
+          <a class="footer-link" href="/about.json"${page === "about" ? ' aria-current="page"' : ""}>About the studio</a>
+          <a class="footer-link" href="/careers.json"${page === "careers" ? ' aria-current="page"' : ""}>Careers</a>
+          <a class="footer-link" href="/contact.json"${page === "contact" ? ' aria-current="page"' : ""}>Contact</a>
         </nav>
         <div>
           <p class="footer-label">Find us</p>
@@ -199,8 +199,8 @@ function homePage(): string {
             <h1>Architects and <br /><em>Interior Designers</em></h1>
             <p class="hero-description">We turn your ideas into contemporary homes and spaces that suit the way you live, the site and your budget.</p>
             <div class="button-row">
-              <a class="button button-light" href="contact.html">Discuss your project ${icon("arrow")}</a>
-              <a class="button button-outline" href="portfolio.html">View selected work</a>
+              <a class="button button-light" href="/contact.json">Discuss your project ${icon("arrow")}</a>
+              <a class="button button-outline" href="/portfolio.json">View selected work</a>
             </div>
           </div>
         </div>
@@ -223,7 +223,7 @@ function homePage(): string {
         <div class="container intro-strip-inner">
           <h2 class="eyebrow">About the practice</h2>
           <p>Tri-EcoTeq brings architects, designers and engineers together in Nairobi. We work closely with you from the initial brief through to the details your project team needs to build.</p>
-          <a class="text-link" href="about.html">About Tri-EcoTeq</a>
+          <a class="text-link" href="/about.json">About Tri-EcoTeq</a>
         </div>
       </section>
 
@@ -231,7 +231,7 @@ function homePage(): string {
         <div class="container approach-grid">
           <p class="eyebrow">Services</p>
           <h2>From concept to <br /><em>construction drawings</em></h2>
-          <div><p>We coordinate architecture, interiors, landscape and structural design with mechanical and electrical drawings. Our 3D renderings help you understand the design before construction begins.</p><a class="text-link text-link-light" href="services.html">Explore our services</a></div>
+          <div><p>We coordinate architecture, interiors, landscape and structural design with mechanical and electrical drawings. Our 3D renderings help you understand the design before construction begins.</p><a class="text-link text-link-light" href="/services.json">Explore our services</a></div>
         </div>
       </section>
 
@@ -239,7 +239,7 @@ function homePage(): string {
         <div class="container">
           <div class="section-heading">
             <h2>Selected work</h2>
-            <a class="text-link" href="portfolio.html">View the portfolio</a>
+            <a class="text-link" href="/portfolio.json">View the portfolio</a>
           </div>
           <div class="project-grid project-grid-home" data-home-projects>${featured}</div>
         </div>
@@ -253,12 +253,12 @@ function homePage(): string {
             <h2 class="eyebrow" id="home-feedback-title">Client feedback</h2>
             <p class="home-feedback-summary">${escapeHtml(feedback.summary)}</p>
             <p class="home-feedback-name">${escapeHtml(feedback.name)}</p>
-            <a class="text-link" href="about.html#client-feedback">Read more client feedback ${icon("arrow")}</a>
+            <a class="text-link" href="/about.json#client-feedback">Read more client feedback ${icon("arrow")}</a>
           </article>` : ""}
           <div class="contact-cta">
             <h2>Planning a project?</h2>
             <p>Tell us what you have in mind and we’ll help you work out where to start.</p>
-            <a class="button button-light" href="contact.html">Discuss your project ${icon("arrow")}</a>
+            <a class="button button-light" href="/contact.json">Discuss your project ${icon("arrow")}</a>
           </div>
         </div>
       </section>
@@ -281,7 +281,7 @@ function aboutPage(): string {
       <section class="section section-story">
         <div class="container story-grid">
           <h2>Our story</h2>
-          <div><p>Tri-EcoTeq grew out of founder Braxton Muma’s independent design work. As client referrals grew, he brought together colleagues with expertise in architecture, building services, structural planning and 3D modelling.</p><p>We start by understanding what each client needs and bring the relevant specialists into the conversation early. That helps us resolve design and construction questions while keeping the project aligned with the brief and budget.</p><a class="text-link" href="contact.html">Talk to our team</a></div>
+          <div><p>Tri-EcoTeq grew out of founder Braxton Muma’s independent design work. As client referrals grew, he brought together colleagues with expertise in architecture, building services, structural planning and 3D modelling.</p><p>We start by understanding what each client needs and bring the relevant specialists into the conversation early. That helps us resolve design and construction questions while keeping the project aligned with the brief and budget.</p><a class="text-link" href="/contact.json">Talk to our team</a></div>
         </div>
       </section>
       <section class="section section-values">
@@ -315,7 +315,7 @@ function servicesPage(): string {
     <article class="service-card">
       <h2>${escapeHtml(service.title)}</h2>
       <p>${escapeHtml(service.description)}</p>
-      <a class="text-link service-link" href="contact.html?service=${encodeURIComponent(service.title)}" aria-label="Enquire about ${escapeHtml(service.title)}">Enquire</a>
+      <a class="text-link service-link" href="/contact.json?service=${encodeURIComponent(service.title)}" aria-label="Enquire about ${escapeHtml(service.title)}">Enquire</a>
     </article>`).join("");
 
   return `
@@ -370,7 +370,7 @@ function servicesPage(): string {
         <div class="container approach-grid">
           <p class="eyebrow">Working together</p>
           <h2>From brief to <br /><em>building site</em></h2>
-          <div><p>We agree on the brief with you, test design options and coordinate the technical details. We discuss key decisions with you as the project progresses so the design reflects your priorities.</p><a class="text-link text-link-light" href="contact.html">Talk through your brief</a></div>
+          <div><p>We agree on the brief with you, test design options and coordinate the technical details. We discuss key decisions with you as the project progresses so the design reflects your priorities.</p><a class="text-link text-link-light" href="/contact.json">Talk through your brief</a></div>
         </div>
       </section>
     </main>`;
@@ -406,13 +406,13 @@ function portfolioPage(): string {
             <div>
               <h3>${archiveProject}</h3>
               <p>The design includes a guest bedroom and staff quarters.</p>
-              <a class="text-link" href="contact.html?project=${encodeURIComponent(archiveProject)}">Ask about this design</a>
+              <a class="text-link" href="/contact.json?project=${encodeURIComponent(archiveProject)}">Ask about this design</a>
             </div>
           </article>
         </div>
       </section>
       <section class="section section-portfolio-note">
-        <div class="container note-grid"><p class="eyebrow">Planning to build?</p><p>Tell us about your site and the spaces you need.</p><a class="text-link" href="contact.html">Discuss your project</a></div>
+        <div class="container note-grid"><p class="eyebrow">Planning to build?</p><p>Tell us about your site and the spaces you need.</p><a class="text-link" href="/contact.json">Discuss your project</a></div>
       </section>
     </main>`;
 }
@@ -437,7 +437,7 @@ function planCard(plan: DesignPlan): string {
         <p>${escapeHtml(plan.description)}</p>
         <div class="plan-actions">
           ${plan.images.length || plan.demoPdf ? `<button type="button" class="plan-demo-button" aria-label="View demo for ${escapeHtml(plan.title)}" data-gallery-plan="${escapeHtml(plan.id)}" aria-haspopup="dialog">View demo</button>` : ""}
-          <a class="text-link" href="contact.html?plan=${encodeURIComponent(plan.id)}">Ask about this plan</a>
+          <a class="text-link" href="/contact.json?plan=${encodeURIComponent(plan.id)}">Ask about this plan</a>
           <button type="button" class="button button-dark button-small" data-add-plan="${escapeHtml(plan.id)}" ${plan.offer ? "disabled" : ""}>${plan.offer ? "Unlock at 3 plans" : "Add to basket"}</button>
         </div>
         ${offerNote}
@@ -451,7 +451,7 @@ function plansPage(): string {
       ${pageHero("A good plan is<br /><em>a good place to start.</em>", "Explore completed residential design packages with coordinated architectural and structural drawings, ready to make your own.", "Ready-made collection")}
       <section class="section section-plans">
         <div class="container">
-          <div class="plans-toolbar"><p>${designPlans.filter((plan) => !plan.offer).length} design packages</p><a class="text-link" href="checkout.html">View basket <span data-cart-count class="inline-count">0</span> <span aria-hidden="true">↗</span></a></div>
+          <div class="plans-toolbar"><p>${designPlans.filter((plan) => !plan.offer).length} design packages</p><a class="text-link" href="/checkout.json">View basket <span data-cart-count class="inline-count">0</span> <span aria-hidden="true">↗</span></a></div>
           <div class="plan-grid" data-plan-grid>${designPlans.map(planCard).join("")}</div>
           <aside class="plans-note"><span class="eyebrow">A note on the drawings</span><p>Every site is different. We recommend confirming local requirements and engaging a local professional before building from any standard plan.</p></aside>
         </div>
@@ -466,9 +466,9 @@ function checkoutPage(): string {
       <section class="section section-checkout">
         <div class="container checkout-layout">
           <section class="checkout-items-panel">
-            <div class="checkout-panel-heading"><div><p class="eyebrow">In your basket</p><h2>Your plans</h2></div><a class="text-link" href="buy-plan.html">Keep browsing <span aria-hidden="true">↗</span></a></div>
+            <div class="checkout-panel-heading"><div><p class="eyebrow">In your basket</p><h2>Your plans</h2></div><a class="text-link" href="/buy-plan.json">Keep browsing <span aria-hidden="true">↗</span></a></div>
             <div class="checkout-items" data-checkout-items></div>
-            <a class="empty-basket-link" href="buy-plan.html" data-empty-basket hidden>Explore ready-made plans <span aria-hidden="true">↗</span></a>
+            <a class="empty-basket-link" href="/buy-plan.json" data-empty-basket hidden>Explore ready-made plans <span aria-hidden="true">↗</span></a>
           </section>
           <aside class="order-summary">
             <p class="eyebrow">Order summary</p>
@@ -482,7 +482,7 @@ function checkoutPage(): string {
               <label><input type="radio" name="payment" value="USDC" /><span>USDC</span></label>
             </fieldset>
             <p class="payment-disclaimer">Send your order enquiry and the studio will confirm availability and payment details. After payment is confirmed, the studio will send a private link to the drawing PDF.</p>
-            <a class="button button-dark button-full" href="contact.html" data-checkout-continue aria-disabled="true">Continue to enquiry ${icon("arrow")}</a>
+            <a class="button button-dark button-full" href="/contact.json" data-checkout-continue aria-disabled="true">Continue to enquiry ${icon("arrow")}</a>
             <button type="button" class="clear-basket" data-clear-basket disabled>Clear basket</button>
           </aside>
         </div>

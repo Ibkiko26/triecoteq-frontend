@@ -267,8 +267,8 @@ function renderCheckout(): void {
     const payment = document.querySelector<HTMLInputElement>('input[name="payment"]:checked')?.value ?? "Card";
     const order = entries.map((entry) => `${entry.id} x${entry.qty}`).join(", ");
     continueLink.href = itemCount
-      ? `contact.html?order=${encodeURIComponent(order)}&total=${encodeURIComponent(String(total))}&payment=${encodeURIComponent(payment)}`
-      : "contact.html";
+      ? `/contact.json?order=${encodeURIComponent(order)}&total=${encodeURIComponent(String(total))}&payment=${encodeURIComponent(payment)}`
+      : "/contact.json";
   }
 
   const offer = offerPlan();

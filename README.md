@@ -21,14 +21,16 @@ Vite builds the public pages into `dist/`. The build script copies the existing 
 
 ## Pages
 
-- `index.html` — studio landing page
-- `about.html` — story and team
-- `services.html` — design services
-- `portfolio.html` — selected projects
-- `buy-plan.html` — ready-made plan catalogue
-- `checkout.html` — basket review
-- `contact.html` — project enquiry
-- `careers.html` — job openings and applications
+- `/` and `/index.json` — studio landing page
+- `/about.json` — story and team
+- `/services.json` — design services
+- `/portfolio.json` — selected projects
+- `/buy-plan.json` — ready-made plan catalogue
+- `/checkout.json` — basket review
+- `/contact.json` — project enquiry
+- `/careers.json` — job openings and applications
+
+The public page URLs serve HTML. Existing top-level `.html` page URLs redirect to their `.json` addresses.
 
 ## Project enquiries
 

@@ -21,7 +21,7 @@ interface CardPreview {
 
 function galleryFor(trigger: HTMLButtonElement) {
   const project = portfolioProjects.find(({ id }) => id === trigger.dataset.galleryProject);
-  if (project) return { ...project, contact: `contact.html?project=${encodeURIComponent(project.title)}`, demoPdf: undefined };
+  if (project) return { ...project, contact: `/contact.json?project=${encodeURIComponent(project.title)}`, demoPdf: undefined };
   const plan = designPlans.find(({ id }) => id === trigger.dataset.galleryPlan);
   return plan && { ...plan, contact: "" };
 }

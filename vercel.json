@@ -1,5 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:page(index|about|services|portfolio|careers|contact|buy-plan|checkout).html",
+      "destination": "/:page.json",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:page(index|about|services|portfolio|careers|contact|buy-plan|checkout).json",
+      "destination": "/:page.html"
+    }
+  ]
 }
