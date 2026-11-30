@@ -433,7 +433,7 @@ export function initInteractions(page: PageName): void {
   initTheme();
   initNavigation();
   initGalleries();
-  if (page === "home") initHeroCarousel();
+  initHeroCarousel();
   cart = loadCart();
   updateCartBadges();
 

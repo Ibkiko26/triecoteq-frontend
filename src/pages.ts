@@ -4,6 +4,7 @@ import { renderNewsSection } from "./news";
 import { escapeHtml, formatKesFromUsd, formatUsd, kesEstimateNote, projectHref } from "./utils";
 import { renderCaseStudy } from "./project-page";
 import firstHeroImage from "../assets/hero/Mod1.webp?url";
+import studioHeroImage from "../assets/hero/Mod2.webp?url";
 
 export type PageName = "home" | "about" | "services" | "portfolio" | "project" | "careers" | "contact" | "plans" | "checkout";
 
@@ -175,20 +176,23 @@ function projectCard(project: PortfolioProject, index: number): string {
     </article>`;
 }
 
-function homePage(): string {
-  const featured = portfolioProjects.slice(0, 3).map(projectCard).join("");
-  const feedback = clientFeedback.find(({ name }) => name === "Angela C.");
-  const slides = [
-    { image: firstHeroImage, title: "Residential architecture", description: "Contemporary residence with a landscaped garden and swimming pool" },
-    { image: "/assets/hero/Mod9.webp", title: "Spaces to gather", description: "Warm family lounge opening onto a garden terrace" },
-    { image: "/assets/hero/Mod8.webp", title: "Room to retreat", description: "Bedroom suite with timber finishes and views into the garden" },
-    { image: "/assets/hero/Mod7.webp", title: "Details that make a difference", description: "Marble bathroom with a freestanding bath and softly illuminated mirrors" },
-    { image: "/assets/hero/Mod2.webp", title: "Connected living", description: "Double-height living space with a floating staircase and pool views" }
-  ];
+interface HeroRender {
+  image: string;
+  title: string;
+  description: string;
+}
 
+const heroRenders = {
+  exterior: { image: firstHeroImage, title: "Residential architecture", description: "Contemporary residence with a landscaped garden and swimming pool" },
+  lounge: { image: "/assets/hero/Mod9.webp", title: "Spaces to gather", description: "Warm family lounge opening onto a garden terrace" },
+  bedroom: { image: "/assets/hero/Mod8.webp", title: "Room to retreat", description: "Bedroom suite with timber finishes and views into the garden" },
+  bathroom: { image: "/assets/hero/Mod7.webp", title: "Details that make a difference", description: "Marble bathroom with a freestanding bath and softly illuminated mirrors" },
+  living: { image: studioHeroImage, title: "Connected living", description: "Double-height living space with a floating staircase and pool views" }
+};
+
+function heroCarousel(slides: HeroRender[], label: string, scrollTarget: string, copy: string): string {
   return `
-    <main id="main-content" tabindex="-1">
-      <section class="home-hero" aria-label="Tri-EcoTeq Architects showcase" aria-roledescription="carousel" data-hero-carousel>
+      <section class="hero-carousel" aria-label="${label}" aria-roledescription="carousel" data-hero-carousel>
         <div class="hero-backdrop">
           ${slides.map((slide, index) => `
             <div class="hero-slide${index === 0 ? " is-active is-zooming" : ""}" data-hero-slide data-title="${slide.title}" aria-hidden="${index !== 0}">
@@ -197,21 +201,12 @@ function homePage(): string {
           `).join("")}
         </div>
         <div class="hero-shade" aria-hidden="true"></div>
-        <div class="container home-hero-content">
-          <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-line"></span> Tri-EcoTeq Architects</p>
-            <h1>Designing Spaces. <em>Transforming Lives.</em></h1>
-            <p class="hero-description">Innovative architectural design, functional interiors and sustainable building solutions tailored to your vision.</p>
-            <div class="button-row hero-actions">
-              <a class="button button-light" href="/contact.json#project-enquiry">Start Your Project ${icon("arrow")}</a>
-              <a class="button button-outline" href="/buy-plan.json">Browse House Plans</a>
-              <a class="button hero-contact-link" href="/contact.json">Contact Us</a>
-            </div>
-          </div>
+        <div class="container hero-content">
+          <div class="hero-copy">${copy}</div>
         </div>
         <div class="container hero-bottom-bar">
-          <a class="hero-scroll-link" href="#home-introduction">Scroll to explore <span aria-hidden="true">↓</span></a>
-          <div class="hero-slide-caption"><span class="hero-slide-number" data-hero-number>01 / 05</span><span data-hero-caption>${slides[0].title}</span></div>
+          <a class="hero-scroll-link" href="#${scrollTarget}">Scroll to explore <span aria-hidden="true">↓</span></a>
+          <div class="hero-slide-caption"><span class="hero-slide-number" data-hero-number>01 / ${String(slides.length).padStart(2, "0")}</span><span data-hero-caption>${slides[0].title}</span></div>
           <div class="hero-slideshow-controls" role="group" aria-label="Slideshow controls">
             <div class="hero-slide-selectors" role="group" aria-label="Choose an image">
               ${slides.map((slide, index) => `<button class="hero-slide-selector${index === 0 ? " is-active" : ""}" type="button" data-hero-select="${index}" aria-label="Show image ${index + 1}: ${slide.title}" aria-pressed="${index === 0}"><span></span></button>`).join("")}
@@ -222,7 +217,25 @@ function homePage(): string {
           </div>
         </div>
         <p class="sr-only" data-hero-status aria-live="polite" aria-atomic="true"></p>
-      </section>
+      </section>`;
+}
+
+function homePage(): string {
+  const featured = portfolioProjects.slice(0, 3).map(projectCard).join("");
+  const feedback = clientFeedback.find(({ name }) => name === "Angela C.");
+
+  return `
+    <main id="main-content" tabindex="-1">
+      ${heroCarousel(Object.values(heroRenders), "Tri-EcoTeq Architects showcase", "home-introduction", `
+        <p class="eyebrow"><span class="eyebrow-line"></span> Tri-EcoTeq Architects</p>
+        <h1>Designing Spaces. <em>Transforming Lives.</em></h1>
+        <p class="hero-description">Innovative architectural design, functional interiors and sustainable building solutions tailored to your vision.</p>
+        <div class="button-row hero-actions">
+          <a class="button button-light" href="/contact.json#project-enquiry">Start Your Project ${icon("arrow")}</a>
+          <a class="button button-outline" href="/buy-plan.json">Browse House Plans</a>
+          <a class="button hero-contact-link" href="/contact.json">Contact Us</a>
+        </div>
+      `)}
 
       <section class="intro-strip" id="home-introduction">
         <div class="container intro-strip-inner">
@@ -282,28 +295,47 @@ function aboutPage(): string {
 
   return `
     <main id="main-content" tabindex="-1">
-      ${pageHero("About <em>Tri-EcoTeq</em>", "We are a Nairobi-based practice bringing architecture, interior design and engineering together to meet the needs of each client.")}
-      <section class="section section-story">
+      ${heroCarousel([heroRenders.living, heroRenders.exterior, heroRenders.lounge], "Tri-EcoTeq studio showcase", "studio-story", `
+        <p class="eyebrow"><span class="eyebrow-line"></span> The studio</p>
+        <h1>A clear idea, <em>carefully made.</em></h1>
+        <p class="hero-description">We are a Nairobi-based team of architects, designers, and engineers who believe thoughtful work should feel as good as it functions.</p>
+      `)}
+      <section class="section section-story" id="studio-story">
         <div class="container story-grid">
-          <h2>Our story</h2>
-          <div><p>Tri-EcoTeq grew out of founder Braxton Muma’s independent design work. As client referrals grew, he brought together colleagues with expertise in architecture, building services, structural planning and 3D modelling.</p><p>We start by understanding what each client needs and bring the relevant specialists into the conversation early. That helps us resolve design and construction questions while keeping the project aligned with the brief and budget.</p><a class="text-link" href="/contact.json">Talk to our team</a></div>
-        </div>
-      </section>
-      <section class="section section-values">
-        <div class="container">
-          <div class="section-heading"><h2>Our design philosophy</h2><p>We aim for buildings that are functional, economical, structurally sound and visually appealing.</p></div>
-          <div class="values-grid">
-            <article><h3>Imagine</h3><p>Listen to the client and explore what the brief and site make possible.</p></article>
-            <article><h3>Test</h3><p>Assess ideas against how spaces will be used, what they will cost and how they can be built.</p></article>
-            <article><h3>Plan</h3><p>Coordinate the design, engineering and materials before the work reaches site.</p></article>
-            <article><h3>Deliver</h3><p>Prepare the drawings and work with the project team to carry the design through construction.</p></article>
+          <p class="eyebrow">A practice built on trust</p>
+          <div class="story-copy">
+            <h2>Good work grows from good relationships.</h2>
+            <p>Tri-EcoTeq began with independent design work by founder Braxton Muma. Referrals grew into a practice, and a trusted circle of colleagues became a studio with architecture, structural design, and visualization under one roof.</p>
+            <p>Today, we bring those disciplines together early. Clients get one thoughtful team, clear communication, and a design that respects both the brief and the budget.</p>
+            <a class="text-link" href="/contact.json">Meet us over a project brief <span aria-hidden="true">↗</span></a>
           </div>
+          <div class="story-aside"><span>10<span>+</span></span><p>years shaping projects with care</p></div>
         </div>
       </section>
       <section class="section section-team">
         <div class="container">
-          <div class="section-heading"><h2>Meet the team</h2></div>
+          <div class="section-heading">
+            <div><p class="eyebrow">People make the practice</p><h2>Meet the team.</h2></div>
+            <p>Different strengths, one shared commitment to thoughtful, buildable design.</p>
+          </div>
           <div class="team-grid">${teamCards}</div>
+        </div>
+      </section>
+      <section class="section section-values">
+        <div class="container">
+          <div class="section-heading"><div><p class="eyebrow">What we believe</p><h2>Design with intent.</h2></div></div>
+          <div class="values-grid">
+            <article><h3>Listen before drawing.</h3><p>The best brief is a conversation. We take time to understand what matters and what is possible.</p></article>
+            <article><h3>Make every decision count.</h3><p>Good materials, clear plans, and careful coordination help a project feel considered from every angle.</p></article>
+            <article><h3>Stay close to the build.</h3><p>Practical thinking and steady collaboration carry the design through to the finished place.</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="section section-quote">
+        <div class="container quote-layout">
+          <p class="eyebrow">The way we work</p>
+          <blockquote>“We want every project to feel unmistakably its own and entirely right for the people who call it theirs.”</blockquote>
+          <a class="text-link" href="/services.json">Discover our services <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <section class="section section-feedback" id="client-feedback">
