@@ -164,6 +164,7 @@ function showGallery(
   { title, images, description, demoPdf, contact }: { title: string; images: string[]; description: string; demoPdf?: string; contact: string },
   index: number
 ): void {
+  dialog.classList.toggle("project-gallery-dialog", Boolean(contact));
   dialog.innerHTML = `
     <div class="plan-demo-header">
       <h2 id="gallery-title">${escapeHtml(title)}</h2>
@@ -179,18 +180,21 @@ function showGallery(
       ${images.map((src, position) => `<button type="button" data-gallery-index="${position}" aria-label="Show image ${position + 1}" aria-pressed="false"><img src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" /></button>`).join("")}
     </div>` : ""}
     <div class="plan-demo-details">
+      ${contact && images.length ? '<a class="text-link" data-gallery-original target="_blank" rel="noopener noreferrer">Open original image <span aria-hidden="true">↗</span></a>' : ""}
       <p>${escapeHtml(description)}</p>
       ${demoPdf ? `<a class="button button-dark button-small" href="${escapeHtml(demoPdf)}" target="_blank" rel="noopener noreferrer">Open sample PDF</a>` : ""}
       ${contact ? `<a class="button button-dark button-small" href="${escapeHtml(contact)}">Ask about this project</a>` : ""}
     </div>`;
 
   const image = dialog.querySelector<HTMLImageElement>("[data-gallery-image]");
+  const original = dialog.querySelector<HTMLAnchorElement>("[data-gallery-original]");
   const count = dialog.querySelector<HTMLElement>("[data-gallery-count]");
   const thumbnails = Array.from(dialog.querySelectorAll<HTMLButtonElement>("[data-gallery-index]"));
   function showImage(position: number): void {
     if (!image) return;
     index = (position + images.length) % images.length;
     image.src = images[index];
+    if (original) original.href = images[index];
     image.alt = images.length === 1 && description ? description : `${title}, image ${index + 1}`;
     if (count) count.textContent = `${index + 1} of ${images.length}`;
     thumbnails.forEach((button, thumbnail) => button.setAttribute("aria-pressed", String(index === thumbnail)));
