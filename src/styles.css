@@ -1323,7 +1323,7 @@ body[data-theme="dark"] .approach-band {
 }
 
 .portfolio-toolbar > p,
-.plans-toolbar > p {
+.plans-toolbar-details > p {
   margin: 0;
   color: var(--muted);
   font-size: 0.78rem;
@@ -1423,8 +1423,20 @@ body[data-theme="dark"] .approach-band {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 1rem;
   margin-bottom: 1.4rem;
+}
+
+.plans-toolbar-details {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.currency-note {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 .inline-count {
@@ -1521,7 +1533,8 @@ body[data-theme="dark"] .approach-band {
   font-weight: 400;
 }
 
-.plan-price del {
+.plan-price del,
+.plan-price > span {
   color: var(--muted);
   font-size: 0.7rem;
 }
@@ -1703,11 +1716,8 @@ body[data-theme="dark"] .approach-band {
   font-size: 0.75rem;
 }
 
-.checkout-item-price {
-  font-family: var(--serif);
+.checkout-item-price strong {
   font-size: 1.15rem;
-  font-weight: 400;
-  white-space: nowrap;
 }
 
 .quantity-control {
@@ -1751,12 +1761,6 @@ body[data-theme="dark"] .approach-band {
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--line);
   font-size: 0.83rem;
-}
-
-.summary-row strong {
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  font-weight: 400;
 }
 
 .summary-note {
@@ -2652,7 +2656,7 @@ body[data-theme="dark"] .approach-band {
 
   .checkout-item-price {
     grid-column: 2;
-    justify-self: start;
+    justify-items: start;
   }
 
   .checkout-item-details h3 {

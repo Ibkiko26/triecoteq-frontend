@@ -18,3 +18,17 @@ export function formatUsd(value: number): string {
     maximumFractionDigits: 0
   }).format(value);
 }
+
+// Central Bank of Kenya indicative rate for 30 Nov 2026: https://www.centralbank.go.ke/new-rates/
+const kesPerUsd = 130.11;
+const kesFormatter = new Intl.NumberFormat("en-KE", {
+  style: "currency",
+  currency: "KES",
+  currencyDisplay: "code"
+});
+
+export const kesEstimateNote = `KES estimates use the 30 Nov 2026 reference rate of KES ${kesPerUsd} per USD.`;
+
+export function formatKesFromUsd(value: number): string {
+  return kesFormatter.format(value * kesPerUsd);
+}

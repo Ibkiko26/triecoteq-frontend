@@ -1,7 +1,7 @@
 import { clientFeedback, designPlans, portfolioProjects, services, team, type DesignPlan, type PortfolioProject } from "./data";
 import { renderCareersSections } from "./careers";
 import { renderNewsSection } from "./news";
-import { escapeHtml, formatUsd } from "./utils";
+import { escapeHtml, formatKesFromUsd, formatUsd, kesEstimateNote } from "./utils";
 import firstHeroImage from "../assets/hero/Mod1.webp?url";
 
 export type PageName = "home" | "about" | "services" | "portfolio" | "careers" | "contact" | "plans" | "checkout";
@@ -423,7 +423,7 @@ function planCard(plan: DesignPlan): string {
     ? cardGallery("plan", plan, image, `${plan.title} architectural plan preview`)
     : `<span class="plan-image-placeholder" aria-hidden="true">TEQ</span>`;
   const oldPrice = plan.oldPrice && plan.oldPrice > plan.currentPrice
-    ? `<del>${formatUsd(plan.oldPrice)}</del>`
+    ? `<del>${formatKesFromUsd(plan.oldPrice)} / ${formatUsd(plan.oldPrice)}</del>`
     : "";
   const offerNote = plan.offer
     ? `<span class="offer-note" data-offer-note>Unlocked with 3 paid plans</span>`
@@ -433,7 +433,10 @@ function planCard(plan: DesignPlan): string {
     <article class="plan-card" data-plan-card data-plan-id="${escapeHtml(plan.id)}" data-offer="${plan.offer}">
       <div class="plan-image" data-gallery-preview>${imageMarkup}<span class="plan-index">${escapeHtml(plan.id.replace("Proj-", ""))}</span>${plan.offer ? '<span class="plan-ribbon">A little extra</span>' : ""}</div>
       <div class="plan-body">
-        <div class="plan-title-row"><h2>${escapeHtml(plan.title)}</h2><p class="plan-price">${oldPrice}<strong>${formatUsd(plan.currentPrice)}</strong></p></div>
+        <div class="plan-title-row">
+          <h2>${escapeHtml(plan.title)}</h2>
+          <p class="plan-price">${oldPrice}<strong>${formatKesFromUsd(plan.currentPrice)}</strong><span>${formatUsd(plan.currentPrice)}</span></p>
+        </div>
         <p>${escapeHtml(plan.description)}</p>
         <div class="plan-actions">
           ${plan.images.length || plan.demoPdf ? `<button type="button" class="plan-demo-button" aria-label="View demo for ${escapeHtml(plan.title)}" data-gallery-plan="${escapeHtml(plan.id)}" aria-haspopup="dialog">View demo</button>` : ""}
@@ -451,7 +454,13 @@ function plansPage(): string {
       ${pageHero("A good plan is<br /><em>a good place to start.</em>", "Explore completed residential design packages with coordinated architectural and structural drawings, ready to make your own.", "Ready-made collection")}
       <section class="section section-plans">
         <div class="container">
-          <div class="plans-toolbar"><p>${designPlans.filter((plan) => !plan.offer).length} design packages</p><a class="text-link" href="/checkout.json">View basket <span data-cart-count class="inline-count">0</span> <span aria-hidden="true">↗</span></a></div>
+          <div class="plans-toolbar">
+            <div class="plans-toolbar-details">
+              <p>${designPlans.filter((plan) => !plan.offer).length} design packages</p>
+              <p class="currency-note">${kesEstimateNote}</p>
+            </div>
+            <a class="text-link" href="/checkout.json">View basket <span data-cart-count class="inline-count">0</span> <span aria-hidden="true">↗</span></a>
+          </div>
           <div class="plan-grid" data-plan-grid>${designPlans.map(planCard).join("")}</div>
           <aside class="plans-note"><span class="eyebrow">A note on the drawings</span><p>Every site is different. We recommend confirming local requirements and engaging a local professional before building from any standard plan.</p></aside>
         </div>
@@ -472,7 +481,11 @@ function checkoutPage(): string {
           </section>
           <aside class="order-summary">
             <p class="eyebrow">Order summary</p>
-            <div class="summary-row"><span>Plans <span data-checkout-count>0</span></span><strong data-checkout-total>$0</strong></div>
+            <div class="summary-row">
+              <span>Plans <span data-checkout-count>0</span></span>
+              <div class="plan-price"><strong data-checkout-total-kes>${formatKesFromUsd(0)}</strong><span data-checkout-total>${formatUsd(0)}</span></div>
+            </div>
+            <p class="currency-note">${kesEstimateNote}</p>
             <p class="summary-note" data-checkout-offer></p>
             <fieldset class="payment-fieldset"><legend>Preferred payment method</legend>
               <label><input type="radio" name="payment" value="Card" checked /><span>Card</span></label>

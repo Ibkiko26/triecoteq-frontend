@@ -1,5 +1,5 @@
 import { designPlans, portfolioProjects, type DesignPlan } from "./data";
-import { escapeHtml, formatUsd } from "./utils";
+import { escapeHtml, formatKesFromUsd, formatUsd } from "./utils";
 import type { PageName } from "./pages";
 import { initHeroCarousel } from "./hero";
 import { initGalleries } from "./gallery";
@@ -227,12 +227,13 @@ function checkoutItem(entry: CartEntry): string {
   const plan = planById(entry.id);
   const title = plan?.title ?? entry.id;
   const description = plan?.description ?? "Completed design package.";
+  const subtotal = entry.price * entry.qty;
 
   return `
     <article class="checkout-item">
       <div class="checkout-item-image">${plan?.images[0] ? `<img src="${escapeHtml(plan.images[0])}" alt="" loading="lazy" />` : ""}</div>
       <div class="checkout-item-details"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(description)}</p><div class="quantity-control" aria-label="Quantity for ${escapeHtml(title)}"><button type="button" data-cart-change="-1" data-cart-id="${escapeHtml(entry.id)}" aria-label="Remove one ${escapeHtml(title)}">${entry.qty === 1 ? "Remove" : iconText("minus")}</button><span>${entry.qty}</span><button type="button" data-cart-change="1" data-cart-id="${escapeHtml(entry.id)}" aria-label="Add one ${escapeHtml(title)}">${iconText("plus")}</button></div></div>
-      <strong class="checkout-item-price">${formatUsd(entry.price * entry.qty)}</strong>
+      <p class="plan-price checkout-item-price"><strong>${formatKesFromUsd(subtotal)}</strong><span>${formatUsd(subtotal)}</span></p>
     </article>`;
 }
 
@@ -249,6 +250,7 @@ function renderCheckout(): void {
   const total = entries.reduce((amount, entry) => amount + entry.price * entry.qty, 0);
   const count = document.querySelector<HTMLElement>("[data-checkout-count]");
   const totalElement = document.querySelector<HTMLElement>("[data-checkout-total]");
+  const totalKesElement = document.querySelector<HTMLElement>("[data-checkout-total-kes]");
   const continueLink = document.querySelector<HTMLAnchorElement>("[data-checkout-continue]");
   const clearButton = document.querySelector<HTMLButtonElement>("[data-clear-basket]");
   const emptyLink = document.querySelector<HTMLElement>("[data-empty-basket]");
@@ -259,6 +261,7 @@ function renderCheckout(): void {
     : '<p class="empty-state">Your basket is empty. Choose a ready-made plan to get started.</p>';
   if (count) count.textContent = String(itemCount);
   if (totalElement) totalElement.textContent = formatUsd(total);
+  if (totalKesElement) totalKesElement.textContent = formatKesFromUsd(total);
   if (clearButton) clearButton.disabled = itemCount === 0;
   if (emptyLink) emptyLink.hidden = itemCount > 0;
 
@@ -311,9 +314,10 @@ function prefillContactForm(): void {
   if (!message) return;
 
   const parameters = new URLSearchParams(window.location.search);
+  const total = Number(parameters.get("total")?.trim() || NaN);
   const context = [
     parameters.get("order") ? `Basket: ${parameters.get("order")}` : "",
-    parameters.get("total") ? `Estimated total: ${formatUsd(Number(parameters.get("total")))}` : "",
+    Number.isFinite(total) && total >= 0 ? `Estimated total: ${formatKesFromUsd(total)} (${formatUsd(total)} USD)` : "",
     parameters.get("payment") ? `Preferred payment: ${parameters.get("payment")}` : "",
     parameters.get("plan") ? `Plan: ${parameters.get("plan")}` : "",
     parameters.get("project") ? `Project: ${parameters.get("project")}` : "",
