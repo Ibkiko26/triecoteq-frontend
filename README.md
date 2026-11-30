@@ -25,12 +25,15 @@ Vite builds the public pages into `dist/`. The build script copies the existing 
 - `/about.json` — story and team
 - `/services.json` — design services
 - `/portfolio.json` — selected projects
+- `/projects/<project-id>` — individual portfolio case studies
 - `/buy-plan.json` — ready-made plan catalogue
 - `/checkout.json` — basket review
 - `/contact.json` — project enquiry
 - `/careers.json` — job openings and applications
 
 The public page URLs serve HTML. Existing top-level `.html` page URLs redirect to their `.json` addresses.
+
+Each portfolio record gets a case-study page. Add verified project facts, design notes, and approved drawing or photography paths to `content/project-details.json` under the matching project ID. The page displays the available details and uses the published portfolio gallery for its cover and image viewer.
 
 ## Project enquiries
 

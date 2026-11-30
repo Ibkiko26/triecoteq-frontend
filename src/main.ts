@@ -5,7 +5,7 @@ import { updateContentFromStore } from "./data";
 import { initCareers } from "./careers";
 import { initNews } from "./news";
 
-const pageNames = new Set<PageName>(["home", "about", "services", "portfolio", "careers", "contact", "plans", "checkout"]);
+const pageNames = new Set<PageName>(["home", "about", "services", "portfolio", "project", "careers", "contact", "plans", "checkout"]);
 const page = document.body.dataset.page as PageName;
 const app = document.querySelector<HTMLElement>("#app");
 

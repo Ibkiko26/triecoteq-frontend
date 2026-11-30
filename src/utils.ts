@@ -11,6 +11,10 @@ export function escapeHtml(value: string): string {
   });
 }
 
+export function projectHref(id: string): string {
+  return `/projects/${encodeURIComponent(id)}`;
+}
+
 export function formatUsd(value: number): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",

@@ -1,5 +1,6 @@
 import deletedListings from "../content/deleted-listings.json";
 import portfolioContent from "../content/portfolio.json";
+import projectDetails from "../content/project-details.json";
 import planContent from "../content/buy-plans.json";
 
 export interface PortfolioProject {
@@ -12,9 +13,34 @@ export interface PortfolioProject {
   priceLabel: string;
   image: string;
   images: string[];
+  previousIds?: string[];
 }
 
-type PortfolioRecord = Omit<PortfolioProject, "images"> & { images?: string[]; previousIds?: string[] };
+type PortfolioRecord = Omit<PortfolioProject, "images"> & { images?: string[] };
+
+interface ProjectImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+interface CaseStudy {
+  status?: string;
+  plotSize?: string;
+  floorArea?: string;
+  concept?: string;
+  brief?: string;
+  challenges?: string;
+  materials?: string;
+  sustainability?: string;
+  services?: string[];
+  galleryTitle?: string;
+  coverDescription?: string;
+  drawings?: ProjectImage[];
+  exteriorRenders?: ProjectImage[];
+  interiorRenders?: ProjectImage[];
+  constructionPhotos?: ProjectImage[];
+}
 
 export interface DesignPlan {
   id: string;
@@ -50,7 +76,7 @@ const portfolioPreviews = new Set(
 export let portfolioProjects: PortfolioProject[] = [];
 export let designPlans: DesignPlan[] = [];
 
-function normalizePortfolioImage(path: string, preview = false): string {
+export function normalizePortfolioImage(path: string, preview = false): string {
   const cleanPath = path.trim().replace(/^\/+/, "");
   const parts = cleanPath.split("/");
   const isProjectMedia = parts.length > 1 && (parts[0] === "assets" || parts[0] === "admin");
@@ -83,6 +109,32 @@ const portfolioRecords: PortfolioRecord[] = portfolioContent.portfolioProjects;
 const publishedPortfolio = portfolioRecords.map(normalizeProject);
 const publishedProjectIds = new Set(portfolioRecords.flatMap(({ id, previousIds }) => [id, ...(previousIds ?? [])]));
 const deletedProjectIds = new Set<string>(deletedListings.portfolio);
+
+export const archivedProject = normalizeProject({
+  id: "proposed-three-bedroom-home",
+  title: "Proposed three-bedroom home",
+  category: "Residential",
+  location: "",
+  year: "",
+  description: "The design includes a guest bedroom and staff quarters.",
+  priceLabel: "",
+  image: "assets/images/archived-three-bedroom-house.png"
+});
+
+const caseStudies: Record<string, CaseStudy> = projectDetails;
+
+export function caseStudyFor(project: PortfolioProject): CaseStudy {
+  for (const id of [project.id, ...(project.previousIds ?? [])]) {
+    if (Object.hasOwn(caseStudies, id)) return caseStudies[id];
+  }
+  return {};
+}
+
+export function findPortfolioProject(id: string): PortfolioProject | undefined {
+  if (archivedProject.id === id) return archivedProject;
+  return portfolioProjects.find((project) => project.id === id)
+    ?? portfolioProjects.find((project) => project.previousIds?.includes(id));
+}
 
 function normalizePlan(plan: DesignPlan): DesignPlan {
   const demoPdf = plan.demoPdf && /^\/assets\/plan-demos\/[a-z0-9_-]+\.pdf$/i.test(plan.demoPdf)

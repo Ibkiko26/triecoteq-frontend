@@ -1,4 +1,4 @@
-import { designPlans, portfolioProjects } from "./data";
+import { designPlans, findPortfolioProject } from "./data";
 import { escapeHtml } from "./utils";
 
 const triggerSelector = "[data-gallery-project], [data-gallery-plan]";
@@ -20,7 +20,7 @@ interface CardPreview {
 }
 
 function galleryFor(trigger: HTMLButtonElement) {
-  const project = portfolioProjects.find(({ id }) => id === trigger.dataset.galleryProject);
+  const project = trigger.dataset.galleryProject && findPortfolioProject(trigger.dataset.galleryProject);
   if (project) return { ...project, contact: `/contact.json?project=${encodeURIComponent(project.title)}`, demoPdf: undefined };
   const plan = designPlans.find(({ id }) => id === trigger.dataset.galleryPlan);
   return plan && { ...plan, contact: "" };
@@ -145,7 +145,7 @@ export function initGalleries(): void {
     if (!trigger) return;
     const gallery = galleryFor(trigger);
     if (!gallery || (!gallery.images.length && !gallery.demoPdf)) return;
-    const index = card ? previews.get(card)?.index ?? 0 : 0;
+    const index = card ? previews.get(card)?.index ?? 0 : Number(trigger.dataset.galleryStart ?? 0);
     stopHover();
     opener = trigger;
     showGallery(dialog, gallery, index);

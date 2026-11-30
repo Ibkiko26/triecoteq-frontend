@@ -1,10 +1,11 @@
-import { clientFeedback, designPlans, portfolioProjects, services, team, type DesignPlan, type PortfolioProject } from "./data";
+import { archivedProject, caseStudyFor, clientFeedback, designPlans, findPortfolioProject, portfolioProjects, services, team, type DesignPlan, type PortfolioProject } from "./data";
 import { renderCareersSections } from "./careers";
 import { renderNewsSection } from "./news";
-import { escapeHtml, formatKesFromUsd, formatUsd, kesEstimateNote } from "./utils";
+import { escapeHtml, formatKesFromUsd, formatUsd, kesEstimateNote, projectHref } from "./utils";
+import { renderCaseStudy } from "./project-page";
 import firstHeroImage from "../assets/hero/Mod1.webp?url";
 
-export type PageName = "home" | "about" | "services" | "portfolio" | "careers" | "contact" | "plans" | "checkout";
+export type PageName = "home" | "about" | "services" | "portfolio" | "project" | "careers" | "contact" | "plans" | "checkout";
 
 const navigation: Array<{ label: string; href: string; page: PageName }> = [
   { label: "About", href: "/about.json", page: "about" },
@@ -59,7 +60,7 @@ function icon(name: "arrow" | "sun" | "moon" | "menu" | "close" | "plus" | "minu
 
 function header(page: PageName): string {
   const links = navigation.map(({ label, href, page: target }) => `
-    <a class="nav-link${target === page ? " is-active" : ""}" href="${href}"${target === page ? ' aria-current="page"' : ""}>${label}</a>
+    <a class="nav-link${target === page || (page === "project" && target === "portfolio") ? " is-active" : ""}" href="${href}"${target === page ? ' aria-current="page"' : ""}>${label}</a>
   `).join("");
 
   return `
@@ -163,9 +164,12 @@ function cardGallery(
 function projectCard(project: PortfolioProject, index: number): string {
   return `
     <article class="project-card${index === 0 ? " project-card-featured" : ""}" data-project-card data-category="${escapeHtml(project.category)}" data-year="${escapeHtml(project.year)}">
-      <div class="project-image" data-gallery-preview>${cardGallery("project", project, project.image, project.description || project.title)}</div>
+      <div class="project-image" data-gallery-preview>${cardGallery("project", project, project.image, caseStudyFor(project).coverDescription ?? project.title)}</div>
       <div class="project-caption">
-        <div><p class="eyebrow">${escapeHtml(project.category)} <span class="caption-dot"></span> ${escapeHtml(project.year)}</p><h3>${escapeHtml(project.title)}</h3></div>
+        <div>
+          <p class="eyebrow">${escapeHtml(project.category)} <span class="caption-dot"></span> ${escapeHtml(project.year)}</p>
+          <a class="project-case-link" href="${projectHref(project.id)}"><h3>${escapeHtml(project.title)}</h3><span class="text-link">View case study <span aria-hidden="true">↗</span></span></a>
+        </div>
         <p>${escapeHtml(project.location)}</p>
       </div>
     </article>`;
@@ -196,11 +200,12 @@ function homePage(): string {
         <div class="container home-hero-content">
           <div class="hero-copy">
             <p class="eyebrow"><span class="eyebrow-line"></span> Tri-EcoTeq Architects</p>
-            <h1>Architects and <br /><em>Interior Designers</em></h1>
-            <p class="hero-description">We turn your ideas into contemporary homes and spaces that suit the way you live, the site and your budget.</p>
-            <div class="button-row">
-              <a class="button button-light" href="/contact.json">Discuss your project ${icon("arrow")}</a>
-              <a class="button button-outline" href="/portfolio.json">View selected work</a>
+            <h1>Designing Spaces. <em>Transforming Lives.</em></h1>
+            <p class="hero-description">Innovative architectural design, functional interiors and sustainable building solutions tailored to your vision.</p>
+            <div class="button-row hero-actions">
+              <a class="button button-light" href="/contact.json#project-enquiry">Start Your Project ${icon("arrow")}</a>
+              <a class="button button-outline" href="/buy-plan.json">Browse House Plans</a>
+              <a class="button hero-contact-link" href="/contact.json">Contact Us</a>
             </div>
           </div>
         </div>
@@ -380,8 +385,6 @@ function portfolioPage(): string {
   const projects = portfolioProjects.map(projectCard).join("");
   const categories = [...new Set(portfolioProjects.map((project) => project.category))].sort();
   const years = [...new Set(portfolioProjects.map((project) => project.year))].sort().reverse();
-  const archiveProject = "Proposed three-bedroom home";
-
   return `
     <main id="main-content" tabindex="-1">
       ${pageHero("<em>Portfolio</em>", "Explore residential, interior and commercial work alongside hospitality, institutional and civic projects. The portfolio includes design proposals, studies and completed work.")}
@@ -402,11 +405,11 @@ function portfolioPage(): string {
         <div class="container">
           <div class="section-heading"><h2>From our archive</h2></div>
           <article class="archive-project">
-            <img src="/assets/images/archived-three-bedroom-house.png" alt="Street-level rendering of the two-storey house with orange rooflines and glazed balconies" width="768" height="432" loading="lazy" />
+            <img src="${escapeHtml(archivedProject.image)}" alt="${escapeHtml(caseStudyFor(archivedProject).coverDescription ?? archivedProject.title)}" width="768" height="432" loading="lazy" />
             <div>
-              <h3>${archiveProject}</h3>
-              <p>The design includes a guest bedroom and staff quarters.</p>
-              <a class="text-link" href="/contact.json?project=${encodeURIComponent(archiveProject)}">Ask about this design</a>
+              <h3>${escapeHtml(archivedProject.title)}</h3>
+              <p>${escapeHtml(archivedProject.description)}</p>
+              <a class="text-link" href="${projectHref(archivedProject.id)}">View case study <span aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>
@@ -415,6 +418,41 @@ function portfolioPage(): string {
         <div class="container note-grid"><p class="eyebrow">Planning to build?</p><p>Tell us about your site and the spaces you need.</p><a class="text-link" href="/contact.json">Discuss your project</a></div>
       </section>
     </main>`;
+}
+
+function projectPage(): string {
+  const slug = /^\/projects\/([^/]+)\/?$/.exec(window.location.pathname)?.[1];
+  let project: PortfolioProject | undefined;
+  try {
+    if (slug) project = findPortfolioProject(decodeURIComponent(slug));
+  } catch {
+    // Malformed URL encoding is treated as an unavailable project.
+  }
+
+  const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+  const robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+  if (!project) {
+    document.title = "Project unavailable | Tri-EcoTeq Architects";
+    if (robots) robots.content = "noindex, follow";
+    return `<main id="main-content" tabindex="-1" data-project-case-study>
+      ${pageHero("Project unavailable", 'Explore the <a class="text-link" href="/portfolio.json">current portfolio</a> for more projects.')}
+    </main>`;
+  }
+
+  document.title = `${project.title} | Tri-EcoTeq Architects`;
+  if (description) description.content = project.description || `${project.title} by Tri-EcoTeq Architects.`;
+  if (robots) robots.content = "index, follow";
+  const canonicalPath = projectHref(project.id);
+  if (window.location.pathname !== canonicalPath) {
+    window.history.replaceState(null, "", `${canonicalPath}${window.location.search}${window.location.hash}`);
+  }
+
+  const otherProjects = portfolioProjects.filter(({ id }) => id !== project.id);
+  const related = [
+    ...otherProjects.filter(({ category }) => category === project.category),
+    ...otherProjects.filter(({ category }) => category !== project.category)
+  ].slice(0, 3);
+  return renderCaseStudy(project, related.map(projectCard).join(""));
 }
 
 function planCard(plan: DesignPlan): string {
@@ -511,7 +549,7 @@ function contactPage(): string {
       ${pageHero("Contact <em>us</em>", "Tell us about a project, ask about our services or call to arrange a visit to our Nairobi studio.")}
       <section class="section section-contact">
         <div class="container contact-layout">
-          <div class="contact-form-wrap">
+          <div class="contact-form-wrap" id="project-enquiry">
             <h2>Project enquiry</h2>
             <form class="contact-form enquiry-form" data-contact-form action="/api/submit-inquiry" method="post">
               <div class="form-pair">
@@ -569,6 +607,7 @@ const pageRenderers: Record<PageName, () => string> = {
   about: aboutPage,
   services: servicesPage,
   portfolio: portfolioPage,
+  project: projectPage,
   careers: () => `
     <main id="main-content" tabindex="-1">
       ${pageHero("<em>Careers</em>", "Explore opportunities across architecture, interior design, engineering and construction at our Nairobi practice.")}
@@ -584,6 +623,7 @@ const pageTitles: Record<PageName, string> = {
   about: "About",
   services: "Services",
   portfolio: "Portfolio",
+  project: "Project case study",
   careers: "Careers",
   contact: "Contact",
   plans: "Ready-made Plans",
@@ -592,12 +632,14 @@ const pageTitles: Record<PageName, string> = {
 
 export function renderPage(page: PageName): string {
   document.title = `${pageTitles[page]} | Tri-EcoTeq Architects`;
-  const showsGallery = page === "home" || page === "portfolio" || page === "plans";
+  const showsGallery = page === "home" || page === "portfolio" || page === "project" || page === "plans";
   const gallery = showsGallery ? '<dialog class="plan-demo-dialog" aria-labelledby="gallery-title" data-gallery-dialog></dialog>' : "";
   return `${header(page)}${pageRenderers[page]()}${footer(page)}${gallery}`;
 }
 
 export function refreshProjectListings(): void {
+  const caseStudy = document.querySelector<HTMLElement>("[data-project-case-study]");
+  if (caseStudy) caseStudy.outerHTML = projectPage();
   const homeGrid = document.querySelector<HTMLElement>("[data-home-projects]");
   const projectGrid = document.querySelector<HTMLElement>("[data-project-grid]");
 

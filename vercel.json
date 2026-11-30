@@ -11,6 +11,10 @@
   ],
   "rewrites": [
     {
+      "source": "/projects/:id",
+      "destination": "/project.html"
+    },
+    {
       "source": "/:page(index|about|services|portfolio|careers|contact|buy-plan|checkout).json",
       "destination": "/:page.html"
     }

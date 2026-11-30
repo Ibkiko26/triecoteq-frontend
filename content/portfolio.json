@@ -2,11 +2,11 @@
   "portfolioProjects": [
     {
       "id": "teq-dwg0420-2025-08",
-      "title": "5-BEDDROOM BUNGALOW",
+      "title": "Five-bedroom bungalow",
       "category": "Residential",
       "location": "Nakuru, Kenya",
       "year": "2025",
-      "description": "This is an upcountry home, with a Master ensuite, 2 other bedrooms ensuite, and a lunken lounge. It also features a spacious lounge and a semi-open kitchen layout.\nIt also features a spacious parking at the rear side of the home",
+      "description": "A five-bedroom family home in Nakuru with a primary suite and two additional en suite bedrooms.",
       "priceLabel": "",
       "image": "admin/portfolio-library/cms-teq-dwg0420-2025-08-93de2133-6617-4dff-91a6-7e4bd6ba72c3.jpg",
       "images": [
@@ -18,11 +18,11 @@
     },
     {
       "id": "3-bedroom",
-      "title": "3-BEDROOM",
+      "title": "Three-bedroom home",
       "category": "Residential",
       "location": "Narok",
       "year": "2026",
-      "description": "3-Bedroom Master Ensuite with common WC and bath.",
+      "description": "A three-bedroom home in Narok with a primary en suite and a shared bathroom for the other bedrooms.",
       "priceLabel": "",
       "image": "admin/portfolio-library/cms-3-bedroom-4197bc92-4eea-4d43-93b8-7ba09bbe4647.webp",
       "images": [
@@ -35,11 +35,11 @@
     },
     {
       "id": "teq-dwg0417-2024-04",
-      "title": "5 Bedroomm Maisonette for Mr & Mrs Jeruto",
+      "title": "Five-bedroom maisonette for Mr and Mrs Jeruto",
       "category": "Residential",
       "location": "Nairobi, Kenya",
       "year": "2024",
-      "description": "This is a 5-bedroom Maisonette with a gym and master ensuite at the 2nd floor area, with a modern open kitchen layout, breakfast bar sitting area and a DSQ\nThe interior features modern finishes, well styled interior furniture layout and state of the art workmanship\nWe started implementing it on mid 2023, and handed over in March 2024",
+      "description": "A five-bedroom Nairobi maisonette with staff quarters. Work began in mid-2023.",
       "priceLabel": "",
       "image": "admin/portfolio-library/cms-teq-dwg0417-2024-04-837861ff-cfb5-4f98-b630-b92fda227433.jpg",
       "images": [

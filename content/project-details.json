@@ -1,0 +1,30 @@
+{
+  "teq-dwg0420-2025-08": {
+    "concept": "A sunken lounge and a semi-open kitchen form the main living spaces. Parking is positioned behind the home.",
+    "materials": "The exterior renders show a red pitched roof, light-coloured walls and stone-patterned accents.",
+    "galleryTitle": "Exterior renders",
+    "coverDescription": "Front render of the bungalow with bay windows, stone-patterned accents and a red pitched roof"
+  },
+  "3-bedroom": {
+    "concept": "The exterior design pairs a low roofline with a covered front veranda.",
+    "galleryTitle": "Exterior renders",
+    "coverDescription": "Front render of the Narok home with a covered veranda and blue-green roof"
+  },
+  "teq-dwg0417-2024-04": {
+    "status": "Handed over in March 2024",
+    "concept": "An open kitchen and breakfast bar are part of the main living layout. The upper level includes a gym and the primary suite.",
+    "materials": "The interiors feature contemporary finishes and a coordinated furniture layout.",
+    "galleryTitle": "Construction photography",
+    "coverDescription": "Site photograph of the maisonette during construction, with scaffolding across the front"
+  },
+  "portfolio-2024-04": {
+    "concept": "The television sits between recessed display shelves, with storage integrated below.",
+    "galleryTitle": "Interior render",
+    "coverDescription": "Interior render of a television wall with lit display shelves and a low storage cabinet"
+  },
+  "proposed-three-bedroom-home": {
+    "status": "Design proposal",
+    "galleryTitle": "Exterior render",
+    "coverDescription": "Street-level rendering of a two-storey house with orange rooflines and glazed balconies"
+  }
+}

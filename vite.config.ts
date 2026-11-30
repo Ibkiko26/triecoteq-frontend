@@ -18,10 +18,15 @@ function mountPublicPageRoutes(server: { middlewares: Connect.Server }): void {
     const url = request.url ?? "";
     const queryStart = url.indexOf("?");
     const pathname = queryStart === -1 ? url : url.slice(0, queryStart);
+    const search = url.slice(pathname.length);
+    if (/^\/projects\/[^/]+\/?$/.test(pathname)) {
+      request.url = `/project.html${search}`;
+      return next();
+    }
+
     const match = /^\/([^/]+)\.(html|json)$/.exec(pathname);
     if (!match || !publicPages.has(`${match[1]}.html`)) return next();
 
-    const search = url.slice(pathname.length);
     if (match[2] === "html") {
       response.writeHead(308, { Location: `/${match[1]}.json${search}` });
       response.end();
@@ -57,6 +62,6 @@ export default defineConfig({
   ],
   build: {
     outDir: "dist",
-    rollupOptions: { input: htmlEntries }
+    rollupOptions: { input: { ...htmlEntries, project: "project.html" } }
   }
 });
